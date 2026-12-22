@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Merry Christmas &amp; Happy New Year — Maamiyaar &amp; Family</title>
+  <style>
+    /* ==================== PLUM & BRUSHED ROSE GOLD TOKENS ==================== */
+    :root {
+      --plum-deep: #1B0F18;
+      --plum-velvet: #2A1625;
+      --plum-card-top: #2E1828;
+      --plum-card-bot: #190D16;
+      --rose-light: #E8C5B8;
+      --rose-main: #D8A89A;
+      --rose-deep: #B88072;
+      --rose-dark: #8A584C;
+      --ivory-sheet: #FAF5EE;
+      --ivory-edge: #F3ECE1;
+      --ink-plum: #2A1625;
+      --ink-body: #462B3F;
+      --ink-muted: #6C4F64;
+      --warm-gold: #F5DEB3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(216, 168, 154, 0.1) 0%, transparent 56%),
+        radial-gradient(circle at 50% 50%, var(--plum-velvet) 0%, var(--plum-deep) 100%);
+      color: var(--rose-light);
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.85rem, 3.5vw, 2rem);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle ambient background stardust */
+    .bg-atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(232, 197, 184, 0.3) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 18%, rgba(216, 168, 154, 0.25) 50%, transparent 100%),
+        radial-gradient(1px 1px at 72% 76%, rgba(232, 197, 184, 0.24) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 24% 82%, rgba(184, 128, 114, 0.25) 50%, transparent 100%);
+    }
+
+    /* ==================== FIXED TOP-RIGHT GLASSMORPHIC TOOLBAR ==================== */
+    .toolbar {
+      position: fixed;
+      top: max(0.85rem, env(safe-area-inset-top));
+      right: max(0.85rem, env(safe-area-inset-right));
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tool-btn {
+      height: 38px;
+      padding: 0 0.95rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(216, 168, 154, 0.52);
+      background: rgba(27, 15, 24, 0.82);
+      color: var(--rose-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.44rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+      transition: background 0.25s ease, border-color 0.25s ease, opacity 0.35s ease, transform 0.25s ease, visibility 0.35s ease;
+    }
+
+    .tool-btn:hover {
+      background: rgba(216, 168, 154, 0.18);
+      border-color: var(--rose-light);
+    }
+
+    .tool-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tool-btn:focus-visible,
+    .open-btn:focus-visible,
+    .cover-stage:focus-visible {
+      outline: 2px solid var(--rose-light);
+      outline-offset: 3px;
+    }
+
+    .tool-btn--hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    /* Animated Equalizer Bars */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      background: var(--rose-light);
+      border-radius: 1px;
+      height: 4px;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.25s; height: 9px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.5s; height: 6px; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    .is-muted {
+      opacity: 0.78;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== PAGE 1: ARCHITECTURAL COUTURE COVER ==================== */
+    .cover-stage {
+      position: relative;
+      z-index: 20;
+      width: min(92vw, 430px);
+      aspect-ratio: 210 / 297;
+      max-height: 86dvh;
+      min-height: 500px;
+      border-radius: 10px;
+      background: linear-gradient(166deg, var(--plum-card-top) 0%, var(--plum-velvet) 54%, var(--plum-card-bot) 100%);
+      border: 1px solid rgba(184, 128, 114, 0.56);
+      box-shadow:
+        0 32px 76px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(232, 197, 184, 0.06) inset;
+      padding: 1.85rem 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.6s ease;
+    }
+
+    body.is-open .cover-stage {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.95) translateY(14px);
+    }
+
+    /* Brushed Rose-Gold Double Hairline Frame */
+    .cover-frame-outer {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(216, 168, 154, 0.62);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cover-frame-inner {
+      position: absolute;
+      inset: 18px;
+      border: 0.75px solid rgba(184, 128, 114, 0.34);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle Christmas-Tree-Motif Corner Finials */
+    .cover-corner {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.85;
+    }
+    .cc-tl { top: 8px; left: 8px; }
+    .cc-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .cc-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .cc-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Watercolor-Style Satin Bow with Pine Boughs & Berry Sprigs */
+    .cover-bow-wrap {
+      position: relative;
+      z-index: 4;
+      width: min(86%, 285px);
+      margin-top: 0.35rem;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+    }
+
+    .cover-bow-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-typography {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: -0.35rem 0 0.25rem;
+    }
+
+    .cover-merry {
+      margin: 0 0 0.06rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(0.88rem, 2.9vw, 1.02rem);
+      font-weight: 400;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      text-transform: uppercase;
+      color: var(--rose-main);
+    }
+
+    .cover-christmas {
+      margin: 0;
+      font-family: "Snell Roundhand", "Brush Script MT", "Palatino Linotype", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.55rem, 9.2vw, 3.35rem);
+      line-height: 1.05;
+      color: var(--rose-light);
+    }
+
+    .cover-newyear {
+      margin: 0.28rem 0 0;
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(0.74rem, 2.4vw, 0.86rem);
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      text-transform: uppercase;
+      color: var(--rose-main);
+    }
+
+    /* Divider line with tiny bow motif */
+    .cover-bow-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      max-width: 210px;
+      margin: 0.9rem auto 0.72rem;
+    }
+
+    .cover-bow-divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(216, 168, 154, 0.75));
+    }
+
+    .cover-bow-divider .line:last-child {
+      background: linear-gradient(90deg, rgba(216, 168, 154, 0.75), transparent);
+    }
+
+    .cover-wish {
+      margin: 0 0 0.65rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      line-height: 1.65;
+      text-transform: uppercase;
+      color: var(--rose-main);
+      max-width: 260px;
+      opacity: 0.92;
+    }
+
+    .cover-recipient {
+      margin: 0;
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--rose-light);
+    }
+
+    .cover-action {
+      position: relative;
+      z-index: 4;
+      margin-bottom: 0.25rem;
+    }
+
+    .open-btn {
+      padding: 0.68rem 1.95rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(216, 168, 154, 0.76);
+      background: rgba(27, 15, 24, 0.58);
+      color: var(--rose-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--rose-light);
+      color: var(--plum-deep);
+      border-color: var(--rose-light);
+      transform: translateY(-1px);
+    }
+
+    .open-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* ==================== PAGE 2: TINT-FREE WARM-IVORY KEEPSAKE SHEET (#FAF5EE) ==================== */
+    .letter-stage {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 60;
+      width: min(92vw, 430px);
+      aspect-ratio: 210 / 297;
+      max-height: 86dvh;
+      min-height: 500px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #FDFBF7 0%, var(--ivory-sheet) 64%, var(--ivory-edge) 100%);
+      border: 1px solid rgba(184, 128, 114, 0.72);
+      box-shadow:
+        0 32px 76px rgba(0, 0, 0, 0.64),
+        0 1px 12px rgba(42, 22, 37, 0.06) inset;
+      padding: 5.85rem 2.15rem 3.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      isolation: isolate;
+      filter: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -48%) scale(0.96);
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+        visibility 0.62s ease 0.14s;
+    }
+
+    body.is-open .letter-stage {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .letter-frame-outer {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(184, 128, 114, 0.56);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .letter-frame-inner {
+      position: absolute;
+      inset: 17px;
+      border: 0.75px solid rgba(42, 22, 37, 0.12);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Draped String of Twinkling Rose-Gold & Champagne Fairy Lights */
+    .top-lights {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      right: 16px;
+      height: 46px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .top-lights svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.44; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .light-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fairyTwinkle 3s ease-in-out infinite;
+    }
+    .light-dot.d2 { animation-delay: -1.1s; animation-duration: 3.4s; }
+    .light-dot.d3 { animation-delay: -2.0s; animation-duration: 2.8s; }
+
+    /* Softly Swinging Brushed Rose-Gold Baubles in Upper Corners */
+    .inner-baubles {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      height: 106px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .inner-baubles svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    @keyframes baubleSwing {
+      0%, 100% { transform: rotate(-4.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
+    .bauble-sway-left {
+      transform-origin: 24px 0px;
+      animation: baubleSwing 4.6s ease-in-out infinite;
+    }
+
+    .bauble-sway-right {
+      transform-origin: 346px 0px;
+      animation: baubleSwing 5.1s ease-in-out -1.8s infinite;
+    }
+
+    .bauble-sway-mid {
+      transform-origin: 316px 0px;
+      animation: baubleSwing 4.2s ease-in-out -0.9s infinite;
+    }
+
+    /* PROMINENT Animated Santa Claus in Reindeer Sleigh/Chariot */
+    .sleigh-sky {
+      position: absolute;
+      top: 42px;
+      left: 20px;
+      right: 20px;
+      height: 62px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .sleigh-track {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 186px;
+      height: 54px;
+      will-change: transform;
+      animation: sleighGlideAcross 14s linear infinite;
+    }
+
+    @keyframes sleighGlideAcross {
+      0% {
+        transform: translateX(-196px) translateY(6px) rotate(-1.4deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      35% {
+        transform: translateX(48px) translateY(-2px) rotate(1deg);
+        opacity: 1;
+      }
+      65% {
+        transform: translateX(188px) translateY(4px) rotate(-0.8deg);
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(405px) translateY(-3px) rotate(0.6deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sleighDustPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+
+    .sleigh-dust-1 { transform-box: fill-box; transform-origin: center; animation: sleighDustPulse 1.6s ease-in-out infinite; }
+    .sleigh-dust-2 { transform-box: fill-box; transform-origin: center; animation: sleighDustPulse 1.9s ease-in-out 0.45s infinite; }
+    .sleigh-dust-3 { transform-box: fill-box; transform-origin: center; animation: sleighDustPulse 1.75s ease-in-out 0.9s infinite; }
+
+    /* Gently Swaying Holly & Berry Sprig in Bottom-Left Corner */
+    .holly-corner {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      width: 86px;
+      height: 70px;
+      pointer-events: none;
+      z-index: 4;
+      transform-origin: 8px 62px;
+      animation: hollySwayLeft 5.4s ease-in-out infinite;
+    }
+
+    @keyframes hollySwayLeft {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    /* Bespoke Animated Nativity Crib Scene in Bottom-Right Corner */
+    .nativity-corner {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      width: 118px;
+      height: 90px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.96;
+    }
+
+    .nativity-corner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    @keyframes bethlehemPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+
+    @keyframes haloShimmer {
+      0%, 100% { opacity: 0.3; transform: scale(0.94); }
+      50% { opacity: 0.72; transform: scale(1.12); }
+    }
+
+    .star-bethlehem {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bethlehemPulse 3.2s ease-in-out infinite;
+    }
+
+    .star-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: haloShimmer 3.2s ease-in-out infinite;
+    }
+
+    /* Delicate Rising Four-Point Starlight Sparkles in Outer Margins */
+    .sparkle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: var(--sz, 11px);
+      height: var(--sz, 11px);
+      opacity: 0;
+      animation: sparkleDrift var(--dur, 6.8s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes sparkleDrift {
+      0% { opacity: 0; transform: translateY(14px) scale(0.65) rotate(0deg); }
+      30% { opacity: 0.8; }
+      70% { opacity: 0.45; }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.08) rotate(22deg); }
+    }
+
+    /* Delicate Second-Page Typography */
+    .letter-content {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 298px;
+      margin: 0 auto;
+    }
+
+    .letter-eyebrow {
+      margin: 0 0 0.42rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+    }
+
+    .letter-header {
+      margin: 0 0 0.72rem;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.04rem;
+      line-height: 1.3;
+      color: #7D4C40;
+    }
+
+    .letter-rule {
+      width: 44px;
+      height: 1px;
+      margin: 0 auto 0.82rem;
+      background: linear-gradient(90deg, transparent, var(--rose-deep), transparent);
+      opacity: 0.82;
+    }
+
+    .letter-salutation {
+      margin: 0 0 0.68rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant: small-caps;
+      letter-spacing: 0.16em;
+      color: var(--ink-plum);
+    }
+
+    .letter-body {
+      margin: 0 0 0.82rem;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.66;
+      color: var(--ink-body);
+    }
+
+    .letter-signoff {
+      margin: 1.05rem 0 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      font-variant: small-caps;
+      letter-spacing: 0.18em;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .letter-signature {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-style: italic;
+      font-variant: normal;
+      font-size: 1.24rem;
+      letter-spacing: 0.18em;
+      color: var(--ink-plum);
+    }
+
+    @media (max-width: 420px) {
+      .cover-stage,
+      .letter-stage {
+        min-height: 470px;
+      }
+      .cover-stage {
+        padding: 1.5rem 1.25rem 1.45rem;
+      }
+      .letter-stage {
+        padding: 5.5rem 1.55rem 3.55rem;
+      }
+      .letter-body {
+        font-size: 0.79rem;
+        line-height: 1.58;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover-stage,
+      .letter-stage,
+      .light-dot,
+      .bauble-sway-left,
+      .bauble-sway-right,
+      .bauble-sway-mid,
+      .sleigh-track,
+      .sleigh-dust-1,
+      .sleigh-dust-2,
+      .sleigh-dust-3,
+      .holly-corner,
+      .star-bethlehem,
+      .star-halo,
+      .sparkle,
+      .eq-bar {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+      .sleigh-track {
+        transform: translateX(92px) translateY(0px);
+        opacity: 0.96;
+      }
+      .star-bethlehem { opacity: 0.95; }
+      .star-halo { opacity: 0.45; }
+      .light-dot { opacity: 0.85; }
+      .sparkle { opacity: 0.45; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+
+  <!-- Fixed Top-Right Glassmorphic Toolbar -->
+  <nav class="toolbar" aria-label="Card controls">
+    <button id="backBtn" type="button" class="tool-btn tool-btn--hidden" aria-label="Back to Cover">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Back to Cover</span>
+    </button>
+
+    <button id="audioToggle" type="button" class="tool-btn is-muted" aria-label="Play O Holy Night music" aria-pressed="false" title="Play or Mute O Holy Night music">
+      <svg id="iconNote" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span id="eqBars" class="eq-bars hidden" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+      <span id="audioLabel">Play Music</span>
+    </button>
+  </nav>
+
+  <!-- ==================== PAGE 1: ARCHITECTURAL COUTURE COVER ==================== -->
+  <main id="coverCard" class="cover-stage" role="button" tabindex="0" aria-label="Open Christmas card for Maamiyaar and Family" aria-hidden="false">
+    <div class="cover-frame-outer" aria-hidden="true"></div>
+    <div class="cover-frame-inner" aria-hidden="true"></div>
+
+    <!-- Subtle Christmas-Tree-Motif Corner Finials -->
+    <svg class="cover-corner cc-tl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M6 40 C10 22, 22 10, 40 6" stroke="#B88072" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 24 L8 18 M22 16 L18 8 M20 22 L28 26" stroke="#E8C5B8" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M12 12 L15 8 L18 12 L15 15 Z" fill="#E8C5B8" opacity="0.85"/>
+    </svg>
+    <svg class="cover-corner cc-tr" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M6 40 C10 22, 22 10, 40 6" stroke="#B88072" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 24 L8 18 M22 16 L18 8 M20 22 L28 26" stroke="#E8C5B8" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M12 12 L15 8 L18 12 L15 15 Z" fill="#E8C5B8" opacity="0.85"/>
+    </svg>
+    <svg class="cover-corner cc-bl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M6 40 C10 22, 22 10, 40 6" stroke="#B88072" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 24 L8 18 M22 16 L18 8 M20 22 L28 26" stroke="#E8C5B8" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M12 12 L15 8 L18 12 L15 15 Z" fill="#E8C5B8" opacity="0.85"/>
+    </svg>
+    <svg class="cover-corner cc-br" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M6 40 C10 22, 22 10, 40 6" stroke="#B88072" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 24 L8 18 M22 16 L18 8 M20 22 L28 26" stroke="#E8C5B8" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M12 12 L15 8 L18 12 L15 15 Z" fill="#E8C5B8" opacity="0.85"/>
+    </svg>
+
+    <!-- Bespoke Watercolor-Style Satin Bow with Pine Boughs & Berry Sprigs -->
+    <div class="cover-bow-wrap" aria-hidden="true">
+      <svg viewBox="0 0 320 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E8C5B8"/>
+            <stop offset="48%" stop-color="#D8A89A"/>
+            <stop offset="100%" stop-color="#8A584C"/>
+          </linearGradient>
+          <linearGradient id="ribbonShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#B88072"/>
+            <stop offset="100%" stop-color="#582F3A"/>
+          </linearGradient>
+          <linearGradient id="boughRose" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E8C5B8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8A584C" stop-opacity="0.72"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Pine Boughs Left -->
+        <g stroke="url(#boughRose)" stroke-linecap="round">
+          <path d="M150 66 C110 54, 68 56, 22 64" stroke-width="2.2"/>
+          <path d="M126 60 L106 36 M112 58 L90 34 M96 57 L74 34 M78 58 L58 36 M60 60 L42 42 M42 62 L26 50" stroke-width="1.3"/>
+          <path d="M126 61 L108 84 M108 60 L88 84 M90 59 L72 84 M72 60 L56 82 M54 62 L40 78" stroke-width="1.3"/>
+          <path d="M142 62 C118 40, 92 24, 62 16" stroke-width="1.8"/>
+          <path d="M118 44 L112 22 M102 34 L94 12 M86 26 L76 8 M112 42 L94 46 M94 32 L76 36" stroke-width="1.2"/>
+        </g>
+
+        <!-- Pine Boughs Right -->
+        <g stroke="url(#boughRose)" stroke-linecap="round">
+          <path d="M170 66 C210 54, 252 56, 298 64" stroke-width="2.2"/>
+          <path d="M194 60 L214 36 M208 58 L230 34 M224 57 L246 34 M242 58 L262 36 M260 60 L278 42 M278 62 L294 50" stroke-width="1.3"/>
+          <path d="M194 61 L212 84 M212 60 L232 84 M230 59 L248 84 M248 60 L264 82 M266 62 L280 78" stroke-width="1.3"/>
+          <path d="M178 62 C202 40, 228 24, 258 16" stroke-width="1.8"/>
+          <path d="M202 44 L208 22 M218 34 L226 12 M234 26 L244 8 M208 42 L226 46 M226 32 L244 36" stroke-width="1.2"/>
+        </g>
+
+        <!-- Plum & Rose-Gold Berry Sprigs -->
+        <g stroke="#582F3A" stroke-width="0.6">
+          <circle cx="62" cy="50" r="4.6" fill="#D8A89A"/>
+          <circle cx="52" cy="42" r="3.9" fill="#B88072"/>
+          <circle cx="71" cy="40" r="4" fill="#6E3B52"/>
+          <circle cx="258" cy="50" r="4.6" fill="#D8A89A"/>
+          <circle cx="268" cy="42" r="3.9" fill="#B88072"/>
+          <circle cx="249" cy="40" r="4" fill="#6E3B52"/>
+          <circle cx="88" cy="84" r="3.6" fill="#B88072"/>
+          <circle cx="232" cy="84" r="3.6" fill="#B88072"/>
+        </g>
+        <g fill="#FFF4EE" opacity="0.72">
+          <circle cx="60.5" cy="48.5" r="1.2"/>
+          <circle cx="256.5" cy="48.5" r="1.2"/>
+          <circle cx="50.5" cy="40.5" r="1"/>
+          <circle cx="266.5" cy="40.5" r="1"/>
+        </g>
+
+        <!-- Ribbon Tails -->
+        <path d="M150 84 C138 116, 114 144, 86 182 L108 176 L112 192 C132 156, 148 122, 158 86 Z" fill="url(#ribbonShadow)"/>
+        <path d="M170 84 C182 116, 206 144, 234 182 L212 176 L208 192 C188 156, 172 122, 162 86 Z" fill="url(#ribbonShadow)"/>
+        <path d="M152 82 C140 110, 118 140, 92 176 L108 171 C130 138, 146 110, 156 82 Z" fill="url(#ribbonMain)" opacity="0.9"/>
+        <path d="M168 82 C180 110, 202 140, 228 176 L212 171 C190 138, 174 110, 164 82 Z" fill="url(#ribbonMain)" opacity="0.9"/>
+
+        <!-- Satin Bow Loops -->
+        <path d="M148 68 C118 30, 66 34, 78 70 C88 98, 124 92, 148 78 Z" fill="url(#ribbonMain)" stroke="#E8C5B8" stroke-width="0.9"/>
+        <path d="M146 72 C122 50, 92 50, 96 70 C100 82, 124 82, 146 75 Z" fill="#582F3A" opacity="0.45"/>
+
+        <path d="M172 68 C202 30, 254 34, 242 70 C232 98, 196 92, 172 78 Z" fill="url(#ribbonMain)" stroke="#E8C5B8" stroke-width="0.9"/>
+        <path d="M174 72 C198 50, 228 50, 224 70 C220 82, 196 82, 174 75 Z" fill="#582F3A" opacity="0.45"/>
+
+        <!-- Center Knot -->
+        <rect x="145" y="59" width="30" height="26" rx="10" fill="url(#ribbonMain)" stroke="#E8C5B8" stroke-width="1"/>
+        <path d="M150 64 C158 61, 164 61, 170 64" stroke="#FFF4EE" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+      </svg>
+    </div>
+
+    <!-- Cover Typography -->
+    <div class="cover-typography">
+      <p class="cover-merry">Merry</p>
+      <h1 class="cover-christmas">Christmas</h1>
+      <p class="cover-newyear">&amp; Happy New Year</p>
+
+      <div class="cover-bow-divider" aria-hidden="true">
+        <span class="line"></span>
+        <svg width="24" height="14" viewBox="0 0 24 14" fill="none">
+          <path d="M12 7 C8 2, 2 2, 3 7 C4 11, 9 10, 12 7 Z" stroke="#D8A89A" stroke-width="1.1" fill="none"/>
+          <path d="M12 7 C16 2, 22 2, 21 7 C20 11, 15 10, 12 7 Z" stroke="#D8A89A" stroke-width="1.1" fill="none"/>
+          <path d="M11 8 L8 13 M13 8 L16 13" stroke="#D8A89A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="12" cy="7" r="1.4" fill="#E8C5B8"/>
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <p class="cover-wish">Wishing You Joy, Peace<br>and All the Good Things</p>
+      <p class="cover-recipient">Maamiyaar &amp; Family</p>
+    </div>
+
+    <!-- Open Card Button -->
+    <div class="cover-action">
+      <button id="openBtn" type="button" class="open-btn">Open Card</button>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 2: TINT-FREE WARM-IVORY KEEPSAKE SHEET (#FAF5EE) ==================== -->
+  <article id="letterCard" class="letter-stage" aria-label="Christmas letter for Maamiyaar and Family" aria-hidden="true">
+    <div class="letter-frame-outer" aria-hidden="true"></div>
+    <div class="letter-frame-inner" aria-hidden="true"></div>
+
+    <!-- Draped String of Twinkling Rose-Gold & Champagne Fairy Lights -->
+    <div class="top-lights" aria-hidden="true">
+      <svg viewBox="0 0 360 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bulbRoseGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5E6" stop-opacity="0.96"/>
+            <stop offset="46%" stop-color="#D8A89A" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#D8A89A" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="bulbChampGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+            <stop offset="46%" stop-color="#E8C5B8" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#E8C5B8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M4 10 Q92 30 180 18 T356 10" stroke="#B88072" stroke-width="0.9" opacity="0.72"/>
+        <g class="light-dot">
+          <circle cx="42" cy="18" r="8" fill="url(#bulbChampGlow)"/>
+          <circle cx="42" cy="18" r="2.5" fill="#E8C5B8" stroke="#A67462" stroke-width="0.4"/>
+        </g>
+        <g class="light-dot d2">
+          <circle cx="96" cy="22" r="8.5" fill="url(#bulbRoseGlow)"/>
+          <circle cx="96" cy="22" r="2.6" fill="#D8A89A" stroke="#8A584C" stroke-width="0.4"/>
+        </g>
+        <g class="light-dot d3">
+          <circle cx="152" cy="20" r="8" fill="url(#bulbChampGlow)"/>
+          <circle cx="152" cy="20" r="2.5" fill="#E8C5B8" stroke="#A67462" stroke-width="0.4"/>
+        </g>
+        <g class="light-dot">
+          <circle cx="208" cy="16" r="8.5" fill="url(#bulbRoseGlow)"/>
+          <circle cx="208" cy="16" r="2.6" fill="#D8A89A" stroke="#8A584C" stroke-width="0.4"/>
+        </g>
+        <g class="light-dot d2">
+          <circle cx="264" cy="14" r="8" fill="url(#bulbChampGlow)"/>
+          <circle cx="264" cy="14" r="2.5" fill="#E8C5B8" stroke="#A67462" stroke-width="0.4"/>
+        </g>
+        <g class="light-dot d3">
+          <circle cx="318" cy="13" r="8.5" fill="url(#bulbRoseGlow)"/>
+          <circle cx="318" cy="13" r="2.6" fill="#D8A89A" stroke="#8A584C" stroke-width="0.4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Softly Swinging Brushed Rose-Gold Baubles in Upper Corners -->
+    <div class="inner-baubles" aria-hidden="true">
+      <svg viewBox="0 0 370 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="baubleFoil" cx="35%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#FCECE6"/>
+            <stop offset="48%" stop-color="#D8A89A"/>
+            <stop offset="100%" stop-color="#8A584C"/>
+          </radialGradient>
+          <radialGradient id="baubleChampagne" cx="35%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#FFFBF0"/>
+            <stop offset="52%" stop-color="#E8C5B8"/>
+            <stop offset="100%" stop-color="#A67B63"/>
+          </radialGradient>
+        </defs>
+        <g class="bauble-sway-left">
+          <line x1="24" y1="0" x2="24" y2="54" stroke="#B88072" stroke-width="0.8"/>
+          <rect x="21" y="53" width="6" height="4" rx="1" fill="#B88072"/>
+          <circle cx="24" cy="67" r="10.2" fill="url(#baubleFoil)" stroke="#8A584C" stroke-width="0.65"/>
+          <path d="M16 66 Q24 70 32 66" stroke="#FAF5EE" stroke-width="0.8" opacity="0.72"/>
+          <circle cx="20.5" cy="63" r="2" fill="#FFFFFF" opacity="0.72"/>
+        </g>
+        <g class="bauble-sway-right">
+          <line x1="346" y1="0" x2="346" y2="62" stroke="#B88072" stroke-width="0.8"/>
+          <rect x="343" y="61" width="6" height="4" rx="1" fill="#B88072"/>
+          <circle cx="346" cy="75" r="10.5" fill="url(#baubleFoil)" stroke="#8A584C" stroke-width="0.65"/>
+          <path d="M338 74 Q346 78 354 74" stroke="#FAF5EE" stroke-width="0.8" opacity="0.72"/>
+          <circle cx="342" cy="71" r="2.1" fill="#FFFFFF" opacity="0.72"/>
+        </g>
+        <g class="bauble-sway-mid">
+          <line x1="316" y1="0" x2="316" y2="38" stroke="#B88072" stroke-width="0.75"/>
+          <rect x="313.5" y="37" width="5" height="3.5" rx="0.8" fill="#A67B63"/>
+          <circle cx="316" cy="48.5" r="7.2" fill="url(#baubleChampagne)" stroke="#8E6753" stroke-width="0.6"/>
+          <circle cx="313.5" cy="46" r="1.4" fill="#FFFFFF" opacity="0.72"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PROMINENT Animated Santa Claus in Reindeer Sleigh/Chariot -->
+    <div class="sleigh-sky" aria-hidden="true">
+      <svg class="sleigh-track" viewBox="0 0 186 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Twinkling Stardust Trail Behind Sleigh -->
+        <g fill="#D8A89A">
+          <circle class="sleigh-dust-1" cx="6" cy="36" r="1.8"/>
+          <circle class="sleigh-dust-2" cx="17" cy="30" r="2.3"/>
+          <circle class="sleigh-dust-3" cx="28" cy="38" r="1.6"/>
+          <path class="sleigh-dust-1" d="M39 24 L40.3 27.2 L43.5 28.5 L40.3 29.8 L39 33 L37.7 29.8 L34.5 28.5 L37.7 27.2 Z" fill="#E8C5B8"/>
+        </g>
+
+        <!-- Sleigh / Chariot -->
+        <g>
+          <!-- Curved Sleigh Runners -->
+          <path d="M48 44 H96 C105 44, 110 38, 108 32 C106 28, 102 28, 100 31" stroke="#8A584C" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M58 38 V44 M84 38 V44" stroke="#8A584C" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Gift Sack & Box Silhouette -->
+          <circle cx="57" cy="24" r="6" fill="#2A1625" stroke="#B88072" stroke-width="0.7"/>
+          <rect x="61" y="21" width="9" height="9" rx="1.2" fill="#B88072" stroke="#FAF5EE" stroke-width="0.6"/>
+          <path d="M65.5 21 V30 M61 25.5 H70" stroke="#FAF5EE" stroke-width="0.7"/>
+          <!-- Sleigh Body -->
+          <path d="M50 28 C52 38, 60 40, 74 40 H94 C98 40, 102 35, 102 28 H82 C78 33, 66 33, 62 28 Z" fill="#D8A89A" stroke="#8A584C" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M54 33 H96" stroke="#FAF5EE" stroke-width="0.8" opacity="0.65"/>
+          <!-- Santa Claus Silhouette -->
+          <circle cx="80" cy="18.5" r="4.6" fill="#2A1625" stroke="#D8A89A" stroke-width="0.65"/>
+          <path d="M75 16.5 L83 9 L89 16.5 Z" fill="#8A584C" stroke="#E8C5B8" stroke-width="0.5"/>
+          <circle cx="89.5" cy="16.8" r="1.8" fill="#FAF5EE"/>
+          <path d="M72 28 C73 22.5, 86 22.5, 87 28 Z" fill="#2A1625"/>
+          <path d="M81 21 C82 24.5, 86 24.5, 87 21" fill="#FAF5EE" opacity="0.9"/>
+        </g>
+
+        <!-- Reins -->
+        <path d="M98 30 Q116 27 132 23" stroke="#B88072" stroke-width="1.05" stroke-linecap="round"/>
+
+        <!-- Leaping Reindeer -->
+        <g transform="translate(126, 8)">
+          <!-- Body -->
+          <ellipse cx="22" cy="18" rx="11.5" ry="5.5" transform="rotate(-12 22 18)" fill="#2A1625" stroke="#D8A89A" stroke-width="0.85"/>
+          <!-- Neck & Head -->
+          <path d="M30 14 L38 6 L44 9 L36 16 Z" fill="#2A1625" stroke="#D8A89A" stroke-width="0.65" stroke-linejoin="round"/>
+          <!-- Bright Rose-Gold Nose -->
+          <circle cx="44" cy="9" r="1.6" fill="#F5DEB3"/>
+          <!-- Antlers -->
+          <path d="M37 7 L35 0 M36 4 L32 3 M40 7 L43 1 M41 4 L45 4" stroke="#B88072" stroke-width="1.05" stroke-linecap="round"/>
+          <!-- Leaping Legs -->
+          <path d="M13 21 L5 29 M17 22 L11 33 M28 19 L37 26 M31 17 L41 21" stroke="#2A1625" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Tail -->
+          <path d="M10 18 L6 15" stroke="#D8A89A" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Gently Swaying Holly & Berry Sprig in Bottom-Left Corner -->
+    <svg class="holly-corner" viewBox="0 0 86 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M6 62 C20 48, 36 44, 56 46" stroke="#8C6B62" stroke-width="1" stroke-linecap="round" opacity="0.72"/>
+      <path d="M16 54 Q10 34 26 28 Q32 42 16 54 Z" fill="#6F8271" fill-opacity="0.78" stroke="#4D5F4F" stroke-width="0.7"/>
+      <path d="M22 54 Q34 38 52 40 Q42 54 22 54 Z" fill="#849885" fill-opacity="0.72" stroke="#596B5B" stroke-width="0.7"/>
+      <path d="M18 52 L24 35 M28 52 L44 43" stroke="#E9EFE9" stroke-width="0.55" opacity="0.62"/>
+      <circle cx="19" cy="53" r="3.4" fill="#A64B58" stroke="#7A313D" stroke-width="0.5"/>
+      <circle cx="26" cy="57" r="3" fill="#BA5D68" stroke="#7A313D" stroke-width="0.5"/>
+      <circle cx="25" cy="49" r="2.7" fill="#D8A89A" stroke="#8A584C" stroke-width="0.45"/>
+      <circle cx="18" cy="51.8" r="0.9" fill="#FFF3F1" opacity="0.8"/>
+    </svg>
+
+    <!-- Bespoke Inline SVG Nativity Crib Scene in Bottom-Right Corner -->
+    <div class="nativity-corner" aria-hidden="true">
+      <svg viewBox="0 0 124 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bethlehemGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5DC" stop-opacity="0.96"/>
+            <stop offset="45%" stop-color="#D8A89A" stop-opacity="0.54"/>
+            <stop offset="100%" stop-color="#D8A89A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="stableWood" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D8A89A"/>
+            <stop offset="100%" stop-color="#8A584C"/>
+          </linearGradient>
+          <linearGradient id="warmHay" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F5DEB3"/>
+            <stop offset="50%" stop-color="#E8C5B8"/>
+            <stop offset="100%" stop-color="#B88072"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Glowing Halo Behind Star of Bethlehem -->
+        <circle class="star-halo" cx="62" cy="14" r="14" fill="url(#bethlehemGlow)"/>
+        <!-- Star of Bethlehem -->
+        <path class="star-bethlehem" d="M62 2 L64 11.2 L73.5 14 L64 16.8 L62 26 L60 16.8 L50.5 14 L60 11.2 Z" fill="#F5DEB3" stroke="#8A584C" stroke-width="0.45"/>
+        <circle cx="62" cy="14" r="1.8" fill="#FFFBF0"/>
+
+        <!-- Ground Line -->
+        <path d="M10 86 H114" stroke="#B88072" stroke-width="0.95" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- Wooden Stable Roof & Posts -->
+        <path d="M16 54 L62 27 L108 54" stroke="url(#stableWood)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 49 V86 M100 49 V86" stroke="url(#stableWood)" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+        <path d="M24 58 L62 35 L100 58" stroke="#E8C5B8" stroke-width="0.65" opacity="0.58"/>
+
+        <!-- Mary Silhouette (Left, Kneeling Gently) -->
+        <g transform="translate(32, 48)">
+          <circle cx="11" cy="7" r="4.2" fill="#2A1625" stroke="#D8A89A" stroke-width="0.55"/>
+          <path d="M6 12 C4 20, 3 30, 4 38 H19 C18 30, 17 20, 13 12 Z" fill="#3B1E34" stroke="#D8A89A" stroke-width="0.55" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Joseph Silhouette (Right, Standing) -->
+        <g transform="translate(75, 40)">
+          <circle cx="9" cy="7.5" r="4.4" fill="#1B0F18" stroke="#D8A89A" stroke-width="0.55"/>
+          <path d="M3 13 C2 24, 2 36, 3 46 H16 C17 36, 17 24, 14 13 Z" fill="#2A1625" stroke="#D8A89A" stroke-width="0.55" stroke-linejoin="round"/>
+          <!-- Shepherd Staff -->
+          <path d="M19 46 V19 C19 15.5, 22.5 15.5, 22.5 19" stroke="#8A584C" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+
+        <!-- Manger / Crib with Warm Hay & Swaddled Baby Jesus -->
+        <g transform="translate(49, 64)">
+          <ellipse cx="13" cy="8" rx="10" ry="6" fill="url(#bethlehemGlow)" opacity="0.58"/>
+          <path d="M4 22 L11 11 M22 22 L15 11" stroke="#8A584C" stroke-width="1.45" stroke-linecap="round"/>
+          <path d="M3 12 Q13 6 23 12 Z" fill="url(#warmHay)" stroke="#8A584C" stroke-width="0.55"/>
+          <ellipse cx="13" cy="9.5" rx="6.5" ry="3.2" fill="#FAF5EE" stroke="#B88072" stroke-width="0.6"/>
+          <circle cx="8.5" cy="8.5" r="2.6" fill="#F5DEB3" stroke="#8A584C" stroke-width="0.45"/>
+          <circle class="star-halo" cx="8.5" cy="8.5" r="4.8" stroke="#E8C5B8" stroke-width="0.7" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Delicate Rising Four-Point Starlight Sparkles in Left & Right Outer Margins -->
+    <div class="sparkle-layer" aria-hidden="true">
+      <svg class="sparkle" style="left: 7%; top: 38%; --sz: 12px; --dur: 6.4s; --delay: 0.2s;" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#D8A89A"/>
+      </svg>
+      <svg class="sparkle" style="left: 88%; top: 36%; --sz: 11px; --dur: 7.2s; --delay: 1.4s;" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#B88072"/>
+      </svg>
+      <svg class="sparkle" style="left: 6%; top: 64%; --sz: 10px; --dur: 5.9s; --delay: 2.3s;" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#E8C5B8"/>
+      </svg>
+      <svg class="sparkle" style="left: 89%; top: 64%; --sz: 13px; --dur: 6.8s; --delay: 3.1s;" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#D8A89A"/>
+      </svg>
+      <svg class="sparkle" style="left: 11%; top: 24%; --sz: 9px; --dur: 7.6s; --delay: 0.8s;" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#B88072"/>
+      </svg>
+      <svg class="sparkle" style="left: 86%; top: 25%; --sz: 10px; --dur: 6.2s; --delay: 2.7s;" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#E8C5B8"/>
+      </svg>
+    </div>
+
+    <!-- Keepsake Letter Content -->
+    <div class="letter-content">
+      <p class="letter-eyebrow">Season&rsquo;s Greetings &middot; 2026</p>
+      <h2 class="letter-header">Merry Christmas and Happy New Year!</h2>
+      <div class="letter-rule" aria-hidden="true"></div>
+      <p class="letter-salutation">Dear Maamiyaar &amp; Family,</p>
+      <p class="letter-body">
+        Thank you for the warmth, kindness, and grace you bring into every season. You have truly been a sister from another mother, turning ordinary moments into memories we treasure. Wishing your home endless love, laughter, good health, and peace throughout this Christmas season and the coming New Year.
+      </p>
+      <p class="letter-signoff">
+        With love,
+        <span class="letter-signature">SJ</span>
+      </p>
+    </div>
+  </article>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const coverCard = document.getElementById('coverCard');
+      const letterCard = document.getElementById('letterCard');
+      const openBtn = document.getElementById('openBtn');
+      const backBtn = document.getElementById('backBtn');
+      const audioToggle = document.getElementById('audioToggle');
+      const iconNote = document.getElementById('iconNote');
+      const eqBars = document.getElementById('eqBars');
+      const audioLabel = document.getElementById('audioLabel');
+
+      let isOpen = false;
+      let isPlaying = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let noteTimers = [];
+      let loopTimer = null;
+      let activeNodes = [];
+
+      function updateAudioUI() {
+        iconNote.classList.toggle('hidden', isPlaying);
+        eqBars.classList.toggle('hidden', !isPlaying);
+        audioLabel.textContent = isPlaying ? 'Mute Music' : 'Play Music';
+        audioToggle.classList.toggle('is-muted', !isPlaying);
+        audioToggle.setAttribute('aria-pressed', String(isPlaying));
+        audioToggle.setAttribute('aria-label', isPlaying ? 'Mute O Holy Night music' : 'Play O Holy Night music');
+      }
+
+      // Safe Web Audio API polyphonic celesta/music-box loop: "O Holy Night"
+      function ensureAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) {
+            audioCtx = new AC();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.28;
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function stopMusic() {
+        for (let i = 0; i < noteTimers.length; i++) {
+          clearTimeout(noteTimers[i]);
+        }
+        noteTimers = [];
+        if (loopTimer) {
+          clearTimeout(loopTimer);
+          loopTimer = null;
+        }
+        if (audioCtx && activeNodes.length) {
+          try {
+            const now = audioCtx.currentTime;
+            for (let i = 0; i < activeNodes.length; i++) {
+              try { activeNodes[i].stop(now + 0.05); } catch (_) {}
+            }
+          } catch (_) {}
+          activeNodes = [];
+        }
+      }
+
+      function playCelestaNote(freq, durSec, vol) {
+        if (!audioCtx || !masterGain || !isPlaying) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const over = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          const og = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          over.type = 'triangle';
+          over.frequency.setValueAtTime(freq * 2, now);
+
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+
+          og.gain.setValueAtTime(0.0001, now);
+          og.gain.linearRampToValueAtTime(vol * 0.22, now + 0.02);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + durSec * 0.55);
+
+          osc.connect(g);
+          over.connect(og);
+          g.connect(masterGain);
+          og.connect(masterGain);
+
+          osc.start(now);
+          over.start(now);
+          osc.stop(now + durSec + 0.06);
+          over.stop(now + durSec + 0.06);
+
+          activeNodes.push(osc, over);
+          osc.onended = function () {
+            activeNodes = activeNodes.filter(function (n) {
+              return n !== osc && n !== over;
+            });
+          };
+        } catch (_) {}
+      }
+
+      function playOHolyNight() {
+        const ac = ensureAudio();
+        if (!ac || !isPlaying) return;
+
+        const beat = 0.54;
+        const N = {
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0,
+          A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33,
+          E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0
+        };
+
+        const melody = [
+          [N.E5, 1.5, N.C4], [N.E5, 0.5, null], [N.A5, 2, N.A4], [N.F5, 1, N.F4], [N.E5, 1, null],
+          [N.D5, 1.5, N.G4], [N.C5, 0.5, null], [N.D5, 1, null], [N.E5, 1, N.E4], [N.F5, 1, N.F4], [N.G5, 1, N.G4],
+          [N.A5, 1.5, N.A4], [N.G5, 0.5, null], [N.E5, 2, N.C4], [N.C5, 1, null], [N.D5, 1, N.G4],
+          [N.E5, 3, N.C4], [N.A4, 1, null], [N.B4, 1, null], [N.C5, 1, N.F4], [N.D5, 2, N.G4], [N.E5, 2, N.C4]
+        ];
+
+        let offset = 0.15;
+        for (let i = 0; i < melody.length; i++) {
+          const freq = melody[i][0];
+          const dur = melody[i][1] * beat;
+          const bass = melody[i][2];
+          const id = setTimeout(function () {
+            if (!isPlaying || !audioCtx) return;
+            playCelestaNote(freq, Math.max(0.75, dur * 1.35), 0.14);
+            if (bass) {
+              playCelestaNote(bass, Math.max(1.4, dur * 1.8), 0.065);
+            }
+          }, offset * 1000);
+          noteTimers.push(id);
+          offset += dur;
+        }
+
+        loopTimer = setTimeout(function () {
+          if (isPlaying) playOHolyNight();
+        }, (offset + 2.4) * 1000);
+      }
+
+      function startMusic() {
+        ensureAudio();
+        stopMusic();
+        isPlaying = true;
+        updateAudioUI();
+        playOHolyNight();
+      }
+
+      function setOpen(next) {
+        isOpen = Boolean(next);
+        body.classList.toggle('is-open', isOpen);
+        coverCard.setAttribute('aria-hidden', String(isOpen));
+        letterCard.setAttribute('aria-hidden', String(!isOpen));
+        backBtn.classList.toggle('tool-btn--hidden', !isOpen);
+        if (isOpen) {
+          letterCard.scrollTop = 0;
+          if (!isPlaying) {
+            startMusic();
+          }
+        }
+      }
+
+      // Click / tap / keyboard interactions
+      coverCard.addEventListener('click', function () {
+        if (!isOpen) setOpen(true);
+      });
+
+      coverCard.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !isOpen) {
+          e.preventDefault();
+          setOpen(true);
+        }
+      });
+
+      openBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!isOpen) setOpen(true);
+      });
+
+      backBtn.addEventListener('click', function () {
+        setOpen(false);
+      });
+
+      audioToggle.addEventListener('click', function () {
+        if (isPlaying) {
+          isPlaying = false;
+          stopMusic();
+          updateAudioUI();
+        } else {
+          startMusic();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) {
+          setOpen(false);
+        }
+      });
+
+      updateAudioUI();
+      window.addEventListener('beforeunload', stopMusic);
+    })();
+  </script>
+</body>
+</html>
